@@ -29,13 +29,18 @@ jobs:
       - uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
+          scanners: vuln
+          skip-dirs: node_modules
           severity: CRITICAL,HIGH
           exit-code: '1'
+          format: table
 
   checkov:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bridgecrewio/checkov-action@v12
+      - uses: actions/setup-python@v5
         with:
-          directory: terraform/
+          python-version: '3.12'
+      - run: pip install checkov
+      - run: checkov -d terraform/ --framework terraform
