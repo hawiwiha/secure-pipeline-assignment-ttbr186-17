@@ -24,6 +24,9 @@ jobs:
 
   trivy-sca:
     runs-on: ubuntu-latest
+    env:
+      TRIVY_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-db:2
+      TRIVY_JAVA_DB_REPOSITORY: public.ecr.aws/aquasecurity/trivy-java-db:1
     steps:
       - uses: actions/checkout@v4
       - uses: aquasecurity/trivy-action@0.36.0
