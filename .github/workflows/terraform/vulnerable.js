@@ -1,11 +1,9 @@
-const { exec } = require("child_process");
-
-function runCommand(userInput) {
-  exec("ls " + userInput);
-}
-
-function calculate(expression) {
-  return eval(expression);
-}
-
-module.exports = { runCommand, calculate };
+  checkov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install checkov
+      - run: checkov -d terraform/ --framework terraform
