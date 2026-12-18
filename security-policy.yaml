@@ -1,0 +1,27 @@
+# security-policy.yaml
+# Risk-based vulnerability gate policy
+
+policy:
+  name: risk-based-vulnerability-gates
+  version: 1
+
+  hard_gate:
+    severity: [CRITICAL]
+    action: fail
+    ignore_unfixed: true
+    description: "No CRITICAL vulnerability with an available fix may be merged."
+
+  soft_gate:
+    severity: [MEDIUM, LOW]
+    action: warn
+    report: upload-artifact
+    description: "Findings are reported and triaged but do not fail the build."
+
+  exceptions:
+    - cve: CVE-2021-23337
+      package: lodash
+      action: ignore
+      reason: "Vulnerable function is not reachable in our code; awaiting upstream fix."
+      approved_by: "hawi wakgari"
+      created: 2026-12-19
+      expires: 2027-01-18

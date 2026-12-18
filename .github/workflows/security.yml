@@ -44,3 +44,37 @@ jobs:
           python-version: '3.12'
       - run: pip install checkov
       - run: checkov -d terraform/ --framework terraform
+
+  trivy-hard-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln
+          skip-dirs: node_modules
+          severity: CRITICAL
+          exit-code: '1'
+          ignore-unfixed: true
+          trivyignores: .trivyignore
+          format: table
+
+  trivy-soft-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scanners: vuln
+          skip-dirs: node_modules
+          severity: MEDIUM,LOW
+          exit-code: '0'
+          format: table
+          output: trivy-soft-report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trivy-soft-report
+          path: trivy-soft-report.txt
